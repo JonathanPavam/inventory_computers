@@ -1,0 +1,177 @@
+import { Component } from '@angular/core';
+
+export interface ComputerColumns {
+  id: number;
+  nome: string;
+  usuario: string;
+  dominio: string;
+  modelo: string;
+  tipo: string;
+  processador: string;
+  ram: string;
+  mac: string;
+  armazenamento: string;
+  windows: string;
+  chaveWindows: string;
+  office: string;
+  chaveOffice: string;
+  antivirus: string;
+}
+
+export interface UsuarioMock {
+  id: number;
+  nome: string;
+  login: string;
+  departamento: string;
+}
+
+@Component({
+  selector: 'app-computer',
+  standalone: true,
+  imports: [],
+  templateUrl: './computer.html',
+  styleUrl: './computer.css',
+})
+
+export class Computer {
+  usuariosMock: UsuarioMock[] = [
+    { id: 1, nome: 'Ana Silva', login: 'ana.silva', departamento: 'Financeiro' },
+    { id: 2, nome: 'Carlos Mendes', login: 'carlos.mendes', departamento: 'Diretoria' },
+    { id: 3, nome: 'Mariana Costa', login: 'mariana.costa', departamento: 'Comercial' },
+    { id: 4, nome: 'Operador PCP', login: 'operador.pcp', departamento: 'Produção / PCP' },
+    { id: 5, nome: 'Jonathan Pavam', login: 'jonathan.pavam', departamento: 'TI' },
+  ];
+
+      computerColumns= [
+  {
+    id: 1,
+    nome: 'DESKTOP-FIN01',
+    usuario: this.usuariosMock[0],
+    dominio: 'EMPRESA.LOCAL',
+    modelo: 'Dell OptiPlex 3080',
+    tipo: 'Desktop',
+    processador: 'Intel Core i5-10500',
+    ram: '16GB DDR4',
+    mac: '00:1A:2B:3C:4D:5E',
+    armazenamento: 'SSD 256GB NVMe',
+    windows: 'Windows 11 Pro 23H2',
+    chaveWindows: 'W269N-WFGWX-YVC9B-4J6C9-T83GX',
+    office: 'Microsoft 365 Apps',
+    chaveOffice: 'Licença Digital (Conta)',
+    antivirus: 'Kaspersky Endpoint Security',
+    status: 'Desativado'
+  },
+  {
+    id: 2,
+    nome: 'NOTE-DIR03',
+    usuario: this.usuariosMock[1],
+    dominio: 'EMPRESA.LOCAL',
+    modelo: 'Lenovo ThinkPad T14',
+    tipo: 'Notebook',
+    processador: 'Intel Core i7-1165G7',
+    ram: '16GB DDR4',
+    mac: 'A4:83:E7:19:4B:20',
+    armazenamento: 'SSD 512GB NVMe',
+    windows: 'Windows 11 Pro 23H2',
+    chaveWindows: 'MH37W-N47XK-V7XM9-C7227-GCQG9',
+    office: 'Office LTSC Professional Plus 2021',
+    chaveOffice: 'FXYTK-NJJ8C-GB6DW-3DYQT-6F7TH',
+    antivirus: 'Kaspersky Endpoint Security',
+    status: 'Ativo'
+  },
+  {
+    id: 3,
+    nome: 'DESKTOP-COM02',
+    usuario: this.usuariosMock[3],
+    dominio: 'EMPRESA.LOCAL',
+    modelo: 'HP ProDesk 400 G7',
+    tipo: 'Desktop',
+    processador: 'Intel Core i5-10400',
+    ram: '8GB DDR4',
+    mac: '3C:52:82:9F:11:08',
+    armazenamento: 'SSD 240GB SATA',
+    windows: 'Windows 10 Pro 22H2',
+    chaveWindows: 'NPPR9-FWDCX-D2C8J-H872K-2YT43',
+    office: 'Office Home & Business 2019',
+    chaveOffice: 'NMMKJ-6RK4F-KMJVX-8D9MJ-6MWKP',
+    antivirus: 'Windows Defender',
+    status: 'Ativo'
+  },
+  {
+    id: 4,
+    nome: 'DESKTOP-PCP01',
+    usuario: this.usuariosMock[4],
+    dominio: 'WORKGROUP',
+    modelo: 'Dell Vostro 3681',
+    tipo: 'Desktop',
+    processador: 'Intel Core i3-10100',
+    ram: '8GB DDR4',
+    mac: 'D8:9E:F3:44:7A:91',
+    armazenamento: 'SSD 256GB SATA',
+    windows: 'Windows 10 Pro 22H2',
+    chaveWindows: 'OEM (BIOS)',
+    office: 'LibreOffice 24.2',
+    chaveOffice: 'N/A',
+    antivirus: 'Kaspersky Endpoint Security',
+    status: 'Ativo'
+  },
+];
+
+  selectedComputer: Computer | null = null;
+
+  openDetailsModal(computer: Computer): void {
+    this.selectedComputer = computer;
+  }
+
+  closeDetailsModal(): void {
+    this.selectedComputer = null;
+  }
+
+  openNewModal(){
+    console.log('Abrir modal/form cadastro')
+  }
+
+openModal(item: any) {
+    const modal = document.getElementById('modalDetails') as HTMLDialogElement;
+    if (!modal) return;
+
+    const preencher = (id: string, valor: any) => {
+      const el = document.getElementById(id);
+      if (el) el.textContent = valor ?? '';
+    };
+
+    preencher('titleModal', item.nome);
+    preencher('infoDominio', item.dominio);
+    preencher('infoModelo', item.modelo);
+    preencher('infoProcessador', item.processador);
+    preencher('infoRam', item.ram);
+    preencher('infoArmazenamento', item.armazenamento);
+    preencher('infoMac', item.mac);
+    preencher('infoChaveWindows', item.chaveWindows);
+    preencher('infoOffice', item.office);
+    preencher('infoChaveOffice', item.chaveOffice);
+    preencher('infoAntivirus', item.antivirus);
+
+    modal.showModal();
+  }
+
+  closeModal(){
+    const modal = document.getElementById('modalDetails') as HTMLDialogElement;
+    modal?.close();
+  }
+
+  editComputer(){
+    const modal = document.getElementById('modalDetails') as HTMLDialogElement;
+    modal?.close();
+  }
+
+  onBackdropClick(event: MouseEvent): void {
+  if ((event.target as HTMLElement).id === 'modalDetails') {
+    this.closeModal();
+    this.editComputer();
+  }
+
+
+}
+
+}
