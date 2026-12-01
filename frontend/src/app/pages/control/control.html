@@ -1,0 +1,89 @@
+<div class="page-container">
+    <header class="page-header">
+        <div>
+            <h1>
+                Controle
+            </h1>
+            <p>Fernandez - Inventário</p>
+        </div>
+        <section class="toolbar">
+            <input
+                type="text"
+                placeholder="Solicitação, nome, CNPJ..."
+                class="search-input"
+                />
+                <select class="filter-select">
+                    <option value = "DEMANDA">Demanda</option>
+                    <option value = "ANUAL">Anual</option>
+                    <option value = "GASTO">Gasto</option>
+                    <option value = "">Todos</option>
+                </select>
+        </section>
+        <button class="btn-new-item" (click)="openNewModal()">+ Novo item</button>
+    </header>
+
+<!-- Listagem -->
+    <section class="table-card">
+        <div class="table-wrapper">
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>Id</th>
+                    <th>Solicitação</th>
+                    <th>Nome</th>
+                    <th>CNPJ</th>
+                    <th>Tipo</th>
+                </tr>
+            </thead>
+            <tbody>
+                @for (item of controlColumns; track item.id){
+                <tr class="click-line" (click)="openModal(item)">
+                   <td>{{ item.id }}</td>
+                    <td><strong>{{ item.solicitacao }}</strong></td>
+                    <td>{{ item.nome }}</td>
+                    <td>{{ item.cnpj }}</td>
+                    <td>{{ item.tipo }}</td>
+                </tr>
+            } @empty{
+                <tr>
+                    <td colspan="5" class="empty-state">Nada encontrado</td>
+                </tr>
+            }
+            </tbody>
+        </table>
+        <dialog id = "modalDetails" class= "popup-modal"(click)="onBackdropClick($event)">
+            <div class = "modal-content"(click)="$event.stopPropagation()">
+                <div class = "pop-up-header">
+                    <span class = "modal-subtitle"> Detalhes da conta</span>
+                    <h3 id = "titleModal"></h3>
+                </div>
+                <button class = "btn-close" (click)="closeModal()">&times;</button>
+            </div>
+
+            <div class = "poup-body">
+                <div class = "info-item">
+                    <span class = "info-label">Solicitação:</span>
+                    <span class = "info-value" id="infoSolicitacao"></span>
+                </div>
+
+                <div class = "info-item">
+                    <span class = "info-label">nome:</span>
+                    <span class = "info-value" id="infoNome"></span>
+                </div>
+
+                <div class = "info-item">
+                    <span class = "info-label">cnpj:</span>
+                    <span class = "info-value" id="infoCnpj"></span>
+                </div>
+
+                <div class = "info-item">
+                    <span class = "info-label">tipo:</span>
+                    <span class = "info-value" id="infoTipo"></span>
+                </div>
+            </div>
+            <div class = "popup-footer">
+                <button class = "btn-close" (click)="closeModal()">Fechar</button>
+                <button class = "btn-editar" (click)="editControl()">Editar</button>
+            </div>
+        </dialog>
+</div>

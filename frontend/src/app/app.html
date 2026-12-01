@@ -16,21 +16,28 @@
       </div>
 
       <nav class = "sidebar-items">
-          @if(openMenu){
-        <a href="#" class="nav-item">
-        <img src="image/computer.png" alt="computer icon" width="20">
-          <span>  </span>
-            <span>Computadores</span>
-        </a>
-      <a href="#" class="nav-item">
-        <img src="image/smartphone.png" alt="smartphoone icon" width="20">
-          <span>Smartphones</span>
+          <a routerLink="/home" routerLinkActive="active" class="nav-item">
+            <span>Início</span>
+          </a>
+            @if(openMenu){
+          <a routerLink="/computer" routerLinkActive="active" class="nav-item">
+            <img src="image/computer.png" alt="computer icon" width="20"> 
+              <span>  </span>
+                <span>Computadores</span>
+          </a>
 
-      </a>
-        <a href="#" class="nav-item">
-        <img src="image/finan.png" alt="finan icon" width="20">
-        <span>Controle</span>
-      </a>
-    }
+          <a routerLink="/smartphone" routerLinkActive="active" class="nav-item">
+            <img src="image/smartphone.png" alt="smartphone icon" width="20">
+              <span>Smartphones</span>
+          </a>
+
+          <a routerLink="/control" routerLinkActive="active" class="nav-item">
+            <img src="image/finan.png" alt="finan icon" width="20">
+          <span>Controle</span>
+        </a>
+      }
     </nav>
   </aside>
+    <main class="content">
+    <router-outlet></router-outlet>
+  </main>
