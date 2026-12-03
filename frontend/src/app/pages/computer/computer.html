@@ -1,27 +1,108 @@
 <div class = "page-container">
     <header class="page-header">
-        <div>
-            <h1>
-                Computadores
-            </h1>
-            <p>Fernandez - Inventario</p>
+        <div class = "title-wrapper">
+            <div class="header-center">
+                <div class="icon-circle">
+                    <img src="image/c_inv.png" alt="icone"> 
+                </div>
+                <h1>Computadores - Inventário</h1>
+            </div>
         </div>
             <section class = "toolbar">
                 <input
-                    type="text",
+                    type="text"
                     placeholder="Busca por nome, usuário, setor..."
-                    class="search=input"
+                    class="search-input"
                     />
-                    <select class="filter-select">
-                        <option value = "ATIVO">Ativo</option>
-                        <option value = "DISPONIVEL">Disponível</option>
-                        <option value = "">Todos</option>
-                    </select>
+
+                    <button type = "button" class="btn-filter-icon" (click)="toggleFilterModal()" title= "Filtrar">
+                        <svg width="18" viewBox= "0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                            <line x1="4" y1="6" x2="20" y2="6"></line>
+                            <line x1="7" y1="12" x2="17" y2="12"></line>
+                            <line x1="10" y1="18" x2="14" y2="18"></line>
+                        </svg>
+                    </button>
+                    <button class="btn-primary" (click)="openNewModal()">+ Novo computador</button>
             </section>
-        <button class="btn-primary" (click)="openNewModal()">+ Novo computador</button>
     </header>
 
+    @if (filterModalOpen) {
+        <div class="modal-backdrop" (click)="closeFilterModal()">
+                <div class="filter-modal" (click)="$event.stopPropagation()">
+                <div class="modal-header">
+                    <h3>Filtrar</h3>
+                    <button type="button" class="btn-close" (click)="closeFilterModal()">&times;</button>
+                </div>
 
+                <div class="modal-body">
+                    <div class="form-group">
+                    <label>Status</label>
+                    <select [value]="filters.status" (change)="onFilterChange('status', $event)">
+                        <option value="">Todos</option>
+                        <option value="ATIVO">Ativo</option>
+                        <option value="DISPONIVEL">Disponível</option>
+                        <option value="DESATIVADO">Desativado</option>
+                    </select>
+                    </div>
+
+                    <div class="form-group">
+                    <label>Tipo</label>
+                    <select [value]="filters.tipo" (change)="onFilterChange('tipo', $event)">
+                        <option value="">Todos</option>
+                        <option value="Desktop">Desktop</option>
+                        <option value="Notebook">Notebook</option>
+                    </select>
+                    </div>
+
+                    <div class="form-group">
+                    <label>Departamento</label>
+                    <select id="filtro-departamento" [value]="filters.departamento" (change)="onFilterChange('departamento', $event)">
+                        <option value="">Todos</option>
+                        @for (dept of departamentos; track dept.id) {
+                        <option [value]="dept.nome">{{ dept.nome }}</option>
+                        }
+                    </select>
+                    </div>
+                </div> <!-- FECHA O modal-body ANTES DO footer -->
+
+                <div class="modal-footer">
+                    <button type="button" class="btn-secondary" (click)="clearFilters()">Limpar</button>
+                    <button type="button" class="btn-primary" (click)="applyFilters()">Aplicar filtros</button>
+                </div>
+                </div>
+        </div>
+    }
+
+    @if (newModalOpen){
+        <div class="modal-backdrop" (click)="closeNewModal()">
+            <div class="new-computer-modal" (click)="$event.stopPropagation()">
+                <div class="modal-header">
+                    <div>
+                        <h3>Novo Computador</h3>
+                        <span class="modal-subtitle">Cadastro de Computadores</span>
+                    </div>
+                    <button type="button" class="btn-close" (click)="closeNewModal()">&times;</button>
+                </div>
+
+                <div class="new-modal-body">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label> Nome / Hostname *</label>
+                            <input type="text" placeholder="Ex: PC-FIN-01" [value]="newComputer.nome" (input)="onNewComputerChange('nome', $event)" />
+                        </div>
+
+                        <div class="form-group">
+                            <label> Status</label>
+                            <select [value]="NewComputer.status" (change)="onNewComputerChange('status', $event)">
+                                <option value="DISPONIVEL">Disponível</option>
+                                <option value="ATIVO">Ativo</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div
+    }
 
         <!-- Listagem -->
     <section class="table-card">

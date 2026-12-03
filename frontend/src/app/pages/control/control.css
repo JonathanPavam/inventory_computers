@@ -29,12 +29,13 @@
 table{
     width: 100%;
     max-width: 1200px;
+    border-radius: 8px;
     border-collapse: collapse;
 }
 
 /*personalização dos nomes acima dos dados*/
 thead th {
-  background-color: #26a47b;
+  background-color: #01695C;
   color: #ffffff;
   font-weight: 600;
   text-transform: uppercase;
@@ -42,11 +43,11 @@ thead th {
   letter-spacing: 0.5px;
   padding: 12px 14px;
   text-align: center;
-  border: 1px solid #1e8765;
+  border: 1px solid #01695C;
 }
 
 .th, td{
-    border: 1px solid #01b88a;
+    border: 1px solid #01695C;
     padding: 8px 12px;
     text-align: left;
 }
@@ -87,7 +88,7 @@ thead th {
   justify-content: center;
   display: flex;
   align-items: center;
-  background-color: #5e8b7e;
+  background-color: #01695C;
   color: #fff;
   padding: 18px 24px;
 }
@@ -105,7 +106,7 @@ thead th {
 .btn-close{
     position: absolute;
     right: 10px;
-    top: -10%;
+    top: 0%;
     transform: translateY(50%);
     background: rgba(255,255,255,0.15);
     border: none;
@@ -136,7 +137,7 @@ thead th {
 .info-item{
   background-color: #f8fafc;
   border: 1px solid #e2e8f0;
-  border-left: 3px solid #26a47b;
+  border-left: 3px solid #01695C;
   border-radius: 6px;
   padding: 10px 14px;
   display: flex;
@@ -154,7 +155,7 @@ thead th {
 .code-key{
   font-family: 'Consolas', 'Courier New', monospace;
   font-size: 13px;
-  color: #0f766e;
+  color: #01695C;
 }
 
 .popup-footer{
@@ -168,7 +169,7 @@ thead th {
 }
 
 /*fechar*/
-.btn-secondary{
+.btn-fechar{
   justify-content: center;
   background-color: #e2e8f0;
   color: #1e293b;
@@ -180,7 +181,7 @@ thead th {
   transition: background-color 0.15s;
 }
 
-.btn-secondary:hover {
+.btn-fechar:hover {
   background-color: #cbd5e1;
 }
 
@@ -194,10 +195,6 @@ thead th {
   font-weight: 600;
   cursor: pointer;
   transition: background-color 0.14s;
-}
-
-.btn-secondary:hover {
-  background-color: #cbd5e1;
 }
 
 @keyframes modalFadeIn {

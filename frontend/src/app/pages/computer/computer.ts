@@ -1,9 +1,10 @@
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
+
 
 export interface ComputerColumns {
   id: number;
   nome: string;
-  usuario: string;
+  usuario: UsuarioMock;
   dominio: string;
   modelo: string;
   tipo: string;
@@ -16,6 +17,12 @@ export interface ComputerColumns {
   office: string;
   chaveOffice: string;
   antivirus: string;
+  status: string;
+}
+
+export interface Departamento {
+  id: number;
+  nome: string;
 }
 
 export interface UsuarioMock {
@@ -33,7 +40,23 @@ export interface UsuarioMock {
   styleUrl: './computer.css',
 })
 
-export class Computer {
+export class Computer implements OnInit {
+
+filterModalOpen = false;
+  searchTerm = '';
+
+  filters = {
+    status: '',
+    tipo: '',
+    departamento: ''
+  };
+
+  
+  newModalOpen = false;
+
+newComputer = this.getEmptyComputer();
+
+
   usuariosMock: UsuarioMock[] = [
     { id: 1, nome: 'Ana Silva', login: 'ana.silva', departamento: 'Financeiro' },
     { id: 2, nome: 'Carlos Mendes', login: 'carlos.mendes', departamento: 'Diretoria' },
@@ -155,6 +178,67 @@ openModal(item: any) {
     modal.showModal();
   }
 
+  filteredComputers: ComputerColumns[] = [];
+
+  ngOnInit(): void {
+    this.filteredComputers = [...this.computerColumns];
+  }
+
+onSearch(event: Event): void {
+  this.searchTerm = (event.target as HTMLInputElement).value;
+  this.applyFilters();
+}
+
+onFilterChange(field: 'status' | 'tipo' | 'departamento', event: Event): void {
+  this.filters[field] = (event.target as HTMLSelectElement).value;
+}
+
+  // --- Lógica de Busca e Filtro ---
+  applyFilters(): void {
+    const term = this.searchTerm.toLowerCase().trim();
+
+    this.filteredComputers = this.computerColumns.filter(item => {
+      const matchesSearch =
+        !term ||
+        item.nome.toLowerCase().includes(term) ||
+        item.usuario.nome.toLowerCase().includes(term) ||
+        item.usuario.departamento.toLowerCase().includes(term);
+
+      const matchesStatus =
+        !this.filters.status ||
+        item.status.toUpperCase() === this.filters.status.toUpperCase();
+
+      const matchesTipo =
+        !this.filters.tipo ||
+        item.tipo.toLowerCase() === this.filters.tipo.toLowerCase();
+
+      const matchesDepartamento =
+        !this.filters.departamento ||
+        item.usuario.departamento === this.filters.departamento;
+
+      return matchesSearch && matchesStatus && matchesTipo && matchesDepartamento;
+    });
+
+    this.closeFilterModal();
+  }
+
+  clearFilters(): void {
+    this.filters = { status: '', tipo: '', departamento: '' };
+    this.applyFilters();
+  }
+
+  openFilterModal(): void {
+    this.filterModalOpen = true;
+  }
+
+  toggleFilterModal(): void {
+  this.filterModalOpen = !this.filterModalOpen;
+}
+
+  closeFilterModal(): void {
+    this.filterModalOpen = false;
+  }
+
   closeModal(){
     const modal = document.getElementById('modalDetails') as HTMLDialogElement;
     modal?.close();
@@ -170,8 +254,77 @@ openModal(item: any) {
     this.closeModal();
     this.editComputer();
   }
-
-
 }
 
+private getEmptyComputer() {
+  return {
+    nome: '',
+    usuario: '',
+    departamento: '',
+    status: 'DISPONIVEL',
+    tipo: 'Desktop',
+    modelo: '',
+    dominio: 'FERNANDEZ',
+    processador: '',
+    ram: '',
+    armazenamento: '',
+    mac: '',
+    windows: '',
+    chaveWindows: '',
+    office: '',
+    chaveOffice: '',
+    antivirus: ''
+  };
 }
+
+
+closeNewModal(): void {
+  this.newModalOpen = false;
+}
+
+onNewComputerChange(field: keyof ReturnType<Computer['getEmptyComputer']>, event: Event): void {
+  const target = event.target as HTMLInputElement | HTMLSelectElement;
+  this.newComputer[field] = target.value;
+}
+
+saveNewComputer(): void {
+  if (!this.newComputer.nome.trim()) {
+    alert('Informe o nome (hostname) do computador.');
+    return;
+  }
+
+  // Gera próximo ID local (depois você substitui pela chamada POST do ComputadorService)
+  const nextId = this.computerColumns.length > 0
+    ? Math.max(...this.computerColumns.map(c => c.id)) + 1
+    : 1;
+
+  const created = {
+    id: nextId,
+    nome: this.newComputer.nome,
+    status: this.newComputer.status,
+    tipo: this.newComputer.tipo,
+    modelo: this.newComputer.modelo,
+    dominio: this.newComputer.dominio,
+    processador: this.newComputer.processador,
+    ram: this.newComputer.ram,
+    armazenamento: this.newComputer.armazenamento,
+    mac: this.newComputer.mac,
+    windows: this.newComputer.windows,
+    chaveWindows: this.newComputer.chaveWindows,
+    office: this.newComputer.office,
+    chaveOffice: this.newComputer.chaveOffice,
+    antivirus: this.newComputer.antivirus,
+    usuario: {
+      nome: this.newComputer.usuario || 'Sem usuário',
+      departamento: {
+        nome: this.newComputer.departamento || 'TI'
+      }
+    }
+  };
+
+  this.closeNewModal();
+}
+  
+}
+
+
