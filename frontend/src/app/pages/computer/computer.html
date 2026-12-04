@@ -3,7 +3,7 @@
         <div class = "title-wrapper">
             <div class="header-center">
                 <div class="icon-circle">
-                    <img src="image/c_inv.png" alt="icone"> 
+                    <img src="image/c_inv.png" alt="icone">
                 </div>
                 <h1>Computadores - Inventário</h1>
             </div>
@@ -98,11 +98,96 @@
                                 <option value="ATIVO">Ativo</option>
                             </select>
                         </div>
+
+                      <div class = "form-group">
+                        <label>Tipo</label>
+                        <select [value]="newComputer.tipo" (change)="onNewComputerChange('tipo', $event)">
+                          <option value="Desktop">Desktop</option>
+                          <option value="Notebook">Notebook</option>
+                        </select>
+                      </div>
+
+                      <div class="form-group">
+                        <label>Usuário</label>
+                        <input type="text" placeholder="Nome do colaborador" [value]="newComputer.usuario" (input)="onNewComputerChange('usuario', $event)" />
+                      </div>
+
+                      <div class="form-group">
+                        <label>Departamento</label>
+                        <select [value]="newComputer.departamento" (change)="onNewComputerChange('departamento', $event)">
+                          <option value="">Selecione...</option>
+                          @for (dept of departamentos; track dept.id) {
+                          <option [value]="dept.nome">{{ dept.nome }}</option>
+                          }
+                        </select>
+                      </div>
+
+                      <div class="form-group">
+                        <label>Domínio</label>
+                        <input type="text" placeholder="Ex: FERNANDEZ" [value]="newComputer.dominio" (input)="onNewComputerChange('dominio', $event)" />
+                      </div>
+
+                      <div class="form-group">
+                        <label>Modelo</label>
+                        <input type="text" placeholder="Ex: Dell OptiPlex 3080" [value]="newComputer.modelo" (input)="onNewComputerChange('modelo', $event)" />
+                      </div>
+
+                      <div class="form-group">
+                        <label>Processador</label>
+                        <input type="text" placeholder="Ex: Intel Core i5-10500" [value]="newComputer.processador" (input)="onNewComputerChange('processador', $event)" />
+                      </div>
+
+                      <div class="form-group">
+                        <label>Memória RAM</label>
+                        <input type="text" placeholder="Ex: 16GB DDR4" [value]="newComputer.ram" (input)="onNewComputerChange('ram', $event)" />
+                      </div>
+
+                      <div class="form-group">
+                        <label>Armazenamento</label>
+                        <input type="text" placeholder="Ex: SSD 256GB NVMe" [value]="newComputer.armazenamento" (input)="onNewComputerChange('armazenamento', $event)" />
+                      </div>
+
+                      <div class="form-group">
+                        <label>Endereço MAC</label>
+                        <input type="text" placeholder="00:1A:2B:3C:4D:5E" [value]="newComputer.mac" (input)="onNewComputerChange('mac', $event)" />
+                      </div>
+
+                      <div class="form-group">
+                        <label>Antivírus</label>
+                        <input type="text" placeholder="Ex: Kaspersky Endpoint Security" [value]="newComputer.antivirus" (input)="onNewComputerChange('antivirus', $event)" />
+                      </div>
+
+                      <div class="form-group">
+                        <label>Sistema Operacional (Windows)</label>
+                        <input type="text" placeholder="Ex: Windows 11 Pro" [value]="newComputer.windows" (input)="onNewComputerChange('windows', $event)" />
+                      </div>
+
+                      <div class="form-group">
+                        <label>Chave Windows</label>
+                        <input type="text" placeholder="XXXXX-XXXXX-XXXXX-XXXXX-XXXXX" [value]="newComputer.chaveWindows" (input)="onNewComputerChange('chaveWindows', $event)" />
+                      </div>
+
+                      <div class="form-group">
+                        <label>Pacote Office</label>
+                        <input type="text" placeholder="Ex: Microsoft 365 Apps" [value]="newComputer.office" (input)="onNewComputerChange('office', $event)" />
+                      </div>
+
+                      <div class="form-group">
+                        <label>Chave Office</label>
+                        <input type="text" placeholder="XXXXX-XXXXX-XXXXX-XXXXX-XXXXX" [value]="newComputer.chaveOffice" (input)="onNewComputerChange('chaveOffice', $event)" />
+                      </div>
                     </div>
                 </div>
+
+              <div class="modal-footer">
+                <button type="button" class="btn-secondary" (click)="closeNewModal()">Cancelar</button>
+                <div class = "btn-salvar">
+                  <button type="button" class="btn-primary" (click)="saveNewComputer()">Salvar computador</button>
+                </div>
+              </div>
             </div>
-        </div
-    }
+        </div>
+  }
 
         <!-- Listagem -->
     <section class="table-card">
