@@ -1,0 +1,279 @@
+<div class = "page-container">
+    <header class="page-header">
+        <div class = "title-wrapper">
+            <div class="header-center">
+                <div class="icon-circle">
+                    <img src="image/c_inv.png" alt="icone"> 
+                </div>
+                <h1>Computadores - Inventário</h1>
+            </div>
+        </div>
+            <section class = "toolbar">
+                <input
+                    type="text"
+                    placeholder="Busca por nome, usuário, setor..."
+                    class="search-input"
+                    />
+
+                    <button type = "button" class="btn-filter-icon" (click)="toggleFilterModal()" title= "Filtrar">
+                        <svg width="18" viewBox= "0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                            <line x1="4" y1="6" x2="20" y2="6"></line>
+                            <line x1="7" y1="12" x2="17" y2="12"></line>
+                            <line x1="10" y1="18" x2="14" y2="18"></line>
+                        </svg>
+                    </button>
+                    <button class="btn-primary" (click)="openNewModal()">+ Novo computador</button>
+            </section>
+    </header>
+
+    @if (filterModalOpen) {
+        <div class="modal-backdrop" (click)="closeFilterModal()">
+                <div class="filter-modal" (click)="$event.stopPropagation()">
+                <div class="modal-header">
+                    <h3>Filtrar</h3>
+                    <button type="button" class="btn-close" (click)="closeFilterModal()">&times;</button>
+                </div>
+
+                <div class="modal-body">
+                    <div class="form-group">
+                    <label>Status</label>
+                    <select [value]="filters.status" (change)="onFilterChange('status', $event)">
+                        <option value="">Todos</option>
+                        <option value="ATIVO">Ativo</option>
+                        <option value="DISPONIVEL">Disponível</option>
+                        <option value="DESATIVADO">Desativado</option>
+                    </select>
+                    </div>
+
+                    <div class="form-group">
+                    <label>Tipo</label>
+                    <select [value]="filters.tipo" (change)="onFilterChange('tipo', $event)">
+                        <option value="">Todos</option>
+                        <option value="Desktop">Desktop</option>
+                        <option value="Notebook">Notebook</option>
+                    </select>
+                    </div>
+
+                    <div class="form-group">
+                    <label>Departamento</label>
+                    <select id="filtro-departamento" [value]="filters.departamento" (change)="onFilterChange('departamento', $event)">
+                        <option value="">Todos</option>
+                        @for (dept of departamentos; track dept.id) {
+                        <option [value]="dept.nome">{{ dept.nome }}</option>
+                        }
+                    </select>
+                    </div>
+                </div> 
+
+                <div class="modal-footer">
+                    <button type="button" class="btn-secondary" (click)="clearFilters()">Limpar</button>
+                    <button type="button" class="btn-primary" (click)="applyFilters()">Aplicar filtros</button>
+                </div>
+                </div>
+        </div>
+    }
+
+    @if (modalNewOpen) {
+    <div class="modal-backdrop" (click)="closeNewModal()">
+        <div class="modal-content" (click)="$event.stopPropagation()">
+            <div class="pop-up-header">
+                <div>
+                    <span class="modal-subtitle">Cadastro de Equipamento</span>
+                    <h3>Novo Computador</h3>
+                </div>
+                <button type="button" class="btn-close" (click)="closeNewModal()">&times;</button>
+            </div>
+
+            <form (ngSubmit)="saveNewComputer()">
+                <div class="popup-body">
+                    <div class="form-group">
+                        <label>Nome *</label>
+                        <input type="text" name="nome" [(ngModel)]="newComputer.nome" required />
+                    </div>
+
+                    <div class="form-group">
+                        <label>Tipo</label>
+                        <select name="tipo" [(ngModel)]="newComputer.tipo">
+                            <option value="Desktop">Desktop</option>
+                            <option value="Notebook">Notebook</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Status</label>
+                        <select name="status" [(ngModel)]="newComputer.status">
+                            <option value="ATIVO">Ativo</option>
+                            <option value="DISPONIVEL">Disponível</option>
+                            <option value="DESATIVADO">Desativado</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Domínio</label>
+                        <input type="text" name="dominio" [(ngModel)]="newComputer.dominio" />
+                    </div>
+
+                    <div class="form-group">
+                        <label>Modelo</label>
+                        <input type="text" name="modelo" [(ngModel)]="newComputer.modelo" />
+                    </div>
+
+                    <div class="form-group">
+                        <label>Processador</label>
+                        <input type="text" name="processador" [(ngModel)]="newComputer.processador" />
+                    </div>
+
+                    <div class="form-group">
+                        <label>Memória RAM</label>
+                        <input type="text" name="ram" [(ngModel)]="newComputer.ram" />
+                    </div>
+
+                    <div class="form-group">
+                        <label>Armazenamento</label>
+                        <input type="text" name="armazenamento" [(ngModel)]="newComputer.armazenamento" />
+                    </div>
+
+                    <div class="form-group">
+                        <label>Endereço MAC</label>
+                        <input type="text" name="mac" [(ngModel)]="newComputer.mac" />
+                    </div>
+
+                    <div class="form-group">
+                        <label>Windows</label>
+                        <input type="text" name="windows" [(ngModel)]="newComputer.windows" />
+                    </div>
+
+                    <div class="form-group">
+                        <label>Chave Windows</label>
+                        <input type="text" name="chaveWindows" [(ngModel)]="newComputer.chaveWindows" />
+                    </div>
+
+                    <div class="form-group">
+                        <label>Office</label>
+                        <input type="text" name="office" [(ngModel)]="newComputer.office" />
+                    </div>
+
+                    <div class="form-group">
+                        <label>Office Key</label>
+                        <input type="text" name="chaveOffice" [(ngModel)]="newComputer.chaveOffice" />
+                    </div>
+
+                    <div class="form-group">
+                        <label>Antivírus</label>
+                        <input type="text" name="antivirus" [(ngModel)]="newComputer.antivirus" />
+                    </div>
+                </div>
+
+                <div class="popup-footer">
+                    <button type="button" class="btn-secondary" (click)="closeNewModal()">Cancelar</button>
+                    <button type="submit" class="btn-primary">Salvar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+}
+
+    <section class="table-card">
+        <div class="table-wrapper">
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>Id</th>
+                    <th>Nome</th>
+                    <th>Usuário</th>
+                    <th>Tipo</th>
+                    <th>Departamento</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                @for (item of computerColumns; track item.id){
+                <tr class="click-line" (click)="openModal(item)">
+                   <td>{{ item.id }}</td>
+                    <td><strong>{{ item.nome }}</strong></td>
+                    <td>{{ item.usuario?.nome ?? item.usuario }}</td>
+                    <td>{{ item.tipo }}</td>
+                    <td>{{ item.usuario?.departamento }}</td>
+                    <td>
+                    <span class="badge" [class]="item.status?.toLowerCase()">
+                        {{ item.status || 'ATIVO' }}
+                    </span>
+                    </td>
+                </tr>
+            } @empty{
+                <tr>
+                    <td colspan="6" class="empty-state">Nada encontrado</td>
+                </tr>
+            }
+            </tbody>
+        </table>
+            <dialog id="modalDetails" class="popup-modal" (click)="onBackdropClick($event)">
+                <div class = "modal-content" (click)="$event.stopPropagation"></div>
+                    <div class="pop-up-header">
+                        <div>
+                            <span class = "modal-subtitle"> Detalhes do Equipamento</span>
+                            <h3 id = "titleModal"></h3>
+                        </div>
+
+                        <button id="closeModal" class="btn-close"(click)="closeModal()">&times;</button>
+                    </div>
+
+                    <div class="popup-body">
+                        <div class = "info-item">
+                            <span class = "info-label">Domínio</span>
+                            <span class = "info-value" id="infoDomain"></span>
+                        </div>
+
+                        <div class = "info-item">
+                            <span class = "info-label">Modelo</span>
+                            <span class = "info-value" id="infoModel"></span>
+                        </div>
+
+                        <div class = "info-item">
+                            <span class = "info-label">Processador</span>
+                            <span class = "info-value" id="infoProcessor"></span>
+                        </div>
+
+                        <div class = "info-item">
+                            <span class = "info-label">Memória RAM</span>
+                            <span class = "info-value" id="infoRam"></span>
+                        </div>
+
+                        <div class = "info-item">
+                            <span class = "info-label">Armazenamento</span>
+                            <span class = "info-value" id="infoStorage"></span>
+                        </div>
+
+                        <div class = "info-item">
+                            <span class = "info-label">Endereço MAC</span>
+                            <span class = "info-value" id="infoMac"></span>
+                        </div>
+
+                        <div class = "info-item">
+                            <span class = "info-label">Chave Windows</span>
+                            <span class = "info-value" id="infoWindowsKey"></span>
+                        </div>
+
+                        <div class = "info-item">
+                            <span class = "info-label">Office</span>
+                            <span class = "info-value" id="infoOffice"></span>
+                        </div>
+
+                        <div class = "info-item">
+                            <span class = "info-label">Office Key</span>
+                            <span class = "info-value" id="infoOfficeKey"></span>
+                        </div>
+
+                        <div class = "info-item">
+                            <span class = "info-label">Antivirus</span>
+                            <span class = "info-value" id="infoAntivirus"></span>
+                        </div>
+                    </div>
+                    <div class = "popup-footer">
+                      <button type="button" class="btn-secondary" (click)="closeModal()">Fechar</button>
+                      <button type="button" class="btn-editar" (click)="editComputer()">Editar</button>
+                    </div>
+            </dialog>
+        </div>
+    </section>
+</div>
