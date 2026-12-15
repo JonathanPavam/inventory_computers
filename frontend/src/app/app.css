@@ -44,7 +44,7 @@ transition: all 0.3s ease;
 }
 
 .sidebar.closed{
-    background-color: #01695C;
+    background-color: #8b8b8b;
     width: 60px;
 }
 
@@ -71,7 +71,7 @@ transition: all 0.3s ease;
     font-size: 20px;
 }
 .btn-toggle.open:hover {
-    color: #01695C;
+    color: #e2e2e2;
 }
 
 /*menu: open button ☰*/
@@ -107,7 +107,7 @@ transition: all 0.3s ease;
 }
 
 .nav-item:hover{
-    background-color: #01695C;
+    background-color: #949494;
     color: white;
 }
 

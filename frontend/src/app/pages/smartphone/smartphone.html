@@ -1,0 +1,265 @@
+<div class="page-container">
+  <header class="page-header">
+    <div class="title-wrapper">
+      <div class="header-center">
+        <div class="icon-circle">
+          <img src="image/c_smartphone.png" alt="icone" />
+        </div>
+        <h1>Controle de Smartphones</h1>
+      </div>
+    </div>
+    <section class="toolbar">
+      <div class="search-group">
+        <input
+          type="text"
+          placeholder="Busca por nome, número, usuário..."
+          class="search-input"
+        />
+        <button type="button" class="btn-filter" (click)="toggleFilter()" title="Filtrar">
+          <svg width="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="4" y1="6" x2="20" y2="6"></line>
+            <line x1="7" y1="12" x2="17" y2="12"></line>
+            <line x1="10" y1="18" x2="14" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <button type="button" class="btn-new" (click)="openNew()">+ Novo Smartphone</button>
+    </section>
+  </header>
+
+  @if (filter) {
+  <div class="backdrop-filter" (click)="closeFilter()">
+    <div class="filter-popup" (click)="$event.stopPropagation()">
+      <div class="filter-header">
+        <h3>Filtrar</h3>
+        <button type="button" class="btn-close" (click)="closeFilter()">&times;</button>
+      </div>
+
+      <div class="filter-body">
+        <!-- Externo -->
+        <div class="form-group">
+          <label>Externo</label>
+          <select [value]="filter.status" (change)="onFilterChange('externo', $event)">
+            <option value="">Todos</option>
+            <option value="SIM">Sim</option>
+            <option value="NAO">Nao</option>
+          </select>
+        </div>
+
+        <!-- Numero -->
+        <div class="form-group">
+          <label>Departamento</label>
+           <select id="filtro-departamento" [value]="filters.departamento" (change)="onFilterChange('departamento', $event)">
+              <option value="">Todos</option>
+              @for (dept of departamentos; track dept.id) {
+              <option [value]="dept.nome">{{ dept.nome }}</option>
+             }
+          </select>
+        </div>
+
+        <!-- Status -->
+        <div class="form-group">
+          <label>Status</label>
+          <select [value]="filters.status" (change)="onFilterChange('status', $event)">
+            <option value="">Todos</option>
+            <option value="ATIVO">Ativo</option>
+            <option value="DISPONIVEL">Disponível</option>
+            <option value="DESATIVADO">Desativado</option>
+          </select>
+        </div>
+
+        <!-- Empresa -->
+        <div class="form-group">
+          <label>Empresa</label>
+          <select [value]="filter.enterprise" (change)="onFilterChange('empresa', $event)">
+            <option value="">Todos</option>
+            @for (entp of enterprise; track entp.id) {
+            <option [value]="entp.nome">{{ entp.nome }}</option>
+            }
+          </select>
+        </div>
+      </div>
+    </div>
+  </div>
+  }
+
+  @if (smartphone) {
+  <div class="backdrop-new" (click)="close()">
+    <div class="content" (click)="$event.stopPropagation()">
+      <div class="popup-header">
+        <div>
+          <span class="subtitle">Cadastro de Smartphone</span>
+          <h3>Novo Smartphone</h3>
+        </div>
+        <button type="button" class="btn-close" (click)="close()">&times;</button>
+      </div>
+
+      <form (ngSubmit)="save()">
+        <div class="popup-body">
+          <div class="form-group">
+            <label>ID</label>
+            <input type="text" name="id" [(ngModel)]="new.id" required />
+          </div>
+
+          <div class="form-group">
+            <label>Nome</label>
+            <input type="text" name="name" [(ngModel)]="new.name" />
+          </div>
+
+          <div class="form-group">
+            <label>Externo</label>
+            <input type="text" name="external" [(ngModel)]="new.external" />
+          </div>
+
+          <div class="form-group">
+            <label>Número</label>
+            <input type="text" name="number" [(ngModel)]="new.number" />
+          </div>
+
+          <div class="form-group">
+            <label>Serie</label>
+            <input type="text" name="serie" [(ngModel)]="new.serie" />
+          </div>
+
+          <div class="form-group">
+            <label>Modelo</label>
+            <input type="text" name="model" [(ngModel)]="new.model" />
+          </div>
+
+          <div class="form-group">
+            <label>MAC</label>
+            <input type="text" name="mac" [(ngModel)]="new.mac" />
+          </div>
+
+          <div class="form-group">
+            <label>Usuário</label>
+            <input type="text" name="user" [(ngModel)]="new.user" />
+          </div>
+
+          <div class="form-group">
+            <label>Acesso Corporativo</label>
+            <input type="text" name="CorporateAcess" [(ngModel)]="new.corporateAcess" />
+          </div>
+
+          <div class="form-group">
+            <label>MDM</label>
+            <input type="text" name="mdm" [(ngModel)]="new.mdm" />
+          </div>
+
+          <div class="form-group">
+            <label>Termo Assinado</label>
+            <input type="text" name="signedAgreement" [(ngModel)]="new.signedAgreement" />
+          </div>
+        </div>
+
+        <div class="popup-footer">
+          <button type="button" class="btn-put" (click)="close()">Cancelar</button>
+          <button type="submit" class="btn-save">Salvar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+  }
+
+  <section class="table">
+    <div class="table-wrapper">
+      <table class="data-table">
+        <thead>
+        <tr>
+          <th>Nome</th>
+          <th>Número</th>
+          <th>Usuário</th>
+          <th>Departamento</th>
+        </tr>
+        </thead>
+        <tbody>
+        @for (item of filteredItens; track item.id) {
+        <tr class="click-line" (click)="openModal(item)">
+          <td><strong>{{ item.name }}</strong></td>
+          <td>{{ item.number }}</td>
+          <td>{{ item.user }}</td>
+          <td>{{ item.department }}</td>
+        </tr>
+        } @empty {
+        <tr>
+          <td colspan="4" class="empty-state">Nada encontrado</td>
+        </tr>
+        }
+        </tbody>
+      </table>
+
+      <dialog id="details" class="popup-details" (click)="onBackdropClick($event)">
+        <div class="content-details" (click)="$event.stopPropagation()">
+          <div class="popup-header">
+            <div>
+              <span class="subtitle">Detalhes do custo</span>
+              <h3 id="title"></h3>
+            </div>
+            <button id="btn-close" type="button" class="btn-close" (click)="close()">&times;</button>
+          </div>
+
+          <div class="popup-body">
+            <div class="info">
+              <span class="info-label">ID</span>
+              <span class="info-id" id="infoId"></span>
+            </div>
+
+            <div class="info">
+              <span class="info-label">Nome</span>
+              <span class="info-name" id="infoName"></span>
+            </div>
+
+            <div class="info">
+              <span class="info-label">Externo</span>
+              <span class="info-external" id="infoExternal"></span>
+            </div>
+
+            <div class="info">
+              <span class="info-label">Número</span>
+              <span class="info-number" id="infoNumber"></span>
+            </div>
+
+            <div class="info">
+              <span class="info-label">Modelo</span>
+              <span class="info-model" id="infoModel"></span>
+            </div>
+
+            <div class="info">
+              <span class="info-label">MAC</span>
+              <span class="info-mac" id="infoMac"></span>
+            </div>
+
+            <div class="info">
+              <span class="info-label">Usuário</span>
+              <span class="info-user" id="infoUser"></span>
+            </div>
+
+            <div class="info">
+              <span class="info-label">Acesso Corporativo</span>
+              <span class="info-corporateAcess" id="infoCorporateAcess"></span>
+            </div>
+
+            <div class="info">
+              <span class="info-label">MDM</span>
+              <span class="info-mdm" id="infoMdm"></span>
+            </div>
+
+            <div class="info">
+              <span class="info-label">Termo Assinado</span>
+              <span class="info-signedAgreement" id="infoSignedAgreement"></span>
+            </div>
+          </div>
+
+          <div class="popup-footer">
+            <button type="button" class="btn-put" (click)="close()">Fechar</button>
+            <button type="button" class="btn-put" (click)="edit()">Editar</button>
+          </div>
+        </div>
+      </dialog>
+    </div>
+  </section>
+</div>
+
+
+
